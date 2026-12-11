@@ -1,2 +1,167 @@
-# skin---web
-skin care web
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DERMA LAB 2030 | 2030 스킨케어 루틴 & 피부 타입 가이드</title>
+  <meta name="description" content="2030 남성을 위한 직관적인 피부 타입 진단, 맞춤형 스킨케어 큐레이션, 데일리 루틴 트래커 웹 애플리케이션" />
+  
+  <!-- GitHub Pages 배포용 Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DERMA LAB 2030 — 스마트 스킨케어 & 루틴 트래커" />
+  <meta property="og:description" content="지성·건성·수부지·복합성 피부 분석부터 맞춤 제품 큐레이션, 매일 체크하는 스킨케어 루틴까지." />
+  <meta property="og:image" content="./og-preview.png" />
+
+  <!-- Pretendard 폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">DERMA LAB <span class="badge">2030</span></a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#skin-types">피부 타입 분석</a>
+        <a href="#habits">핵심 관리 습관</a>
+        <a href="#routine-tracker">데일리 루틴</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 히어로 섹션 (모던 화이트 + 딥 다크 포인트) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">ESSENTIAL GROOMING &amp; SKINCARE SYSTEM</p>
+          <h1>복잡한 단계는 빼고,<br />내 피부에 딱 맞는 기준만 남겼습니다.</h1>
+          <p class="hero-desc">
+            20~30대 남성의 피지 분비량과 면도 자극, 생활 패턴을 기준으로 설계한 실전 스킨케어 가이드입니다.
+            피부 타입을 선택해 맞춤 제품과 오늘의 루틴을 바로 시작하세요.
+          </p>
+          <div class="hero-actions">
+            <a href="#skin-types" class="btn btn-dark">피부 타입 선택하기</a>
+            <a href="#routine-tracker" class="btn btn-outline">오늘 루틴 체크하기</a>
+          </div>
+        </div>
+
+        <!-- 딥 다크 요약 대시보드 카드 -->
+        <aside class="hero-card" aria-label="오늘의 루틴 현황 요약">
+          <div class="card-top">
+            <span class="status-dot"></span>
+            <span>TODAY'S ROUTINE STATUS</span>
+          </div>
+          <h2 id="hero-selected-type">선택된 타입: 수부지 (수분 부족형 지성)</h2>
+          <p class="hero-card-sub" id="hero-type-summary">
+            겉은 번들거리지만 속당김이 있는 타입입니다. 유분은 줄이고 수분층을 겹겹이 채워야 합니다.
+          </p>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>오늘 루틴 달성률</span>
+              <strong id="hero-progress-text">0%</strong>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hero-progress-bar">
+              <div class="progress-fill" id="hero-progress-fill"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 섹션 1: 피부 타입 상세 분석 & 맞춤 화장품 큐레이션 -->
+    <section id="skin-types" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">01 / SKIN TYPE &amp; CURATION</span>
+          <h2>피부 타입별 정밀 분석 &amp; 최신 제품 큐레이션</h2>
+          <p>아래 탭에서 본인의 피부 상태와 가장 가까운 타입을 선택하면 상세 특징과 검증된 제품군을 확인할 수 있습니다.</p>
+        </div>
+
+        <!-- 인터랙티브 피부 타입 탭 -->
+        <div class="type-tabs" role="tablist" aria-label="피부 타입 선택">
+          <button class="tab-btn" role="tab" aria-selected="false" data-type="oily">지성 (Oily)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-type="dry">건성 (Dry)</button>
+          <button class="tab-btn active" role="tab" aria-selected="true" data-type="dehydrated">수부지 (Dehydrated Oily)</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-type="combination">복합성 (Combination)</button>
+        </div>
+
+        <!-- 선택된 피부 타입 상세 & 제품 추천 렌더링 영역 -->
+        <div id="skin-detail-container" class="skin-detail-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 피부관리에 도움이 되는 핵심 행동 가이드 -->
+    <section id="habits" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">02 / DAILY HABITS</span>
+          <h2>화장품보다 중요한 피부 관리 핵심 행동 6가지</h2>
+          <p>아무리 좋은 제품을 발라도 기본 습관이 무너지면 트러블과 유분 과다를 막을 수 없습니다.</p>
+        </div>
+
+        <div class="habits-grid" id="habits-grid"></div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 실제 활용 가능한 데일리 스킨케어 루틴 & 피부 메모 트래커 -->
+    <section id="routine-tracker" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">03 / INTERACTIVE TRACKER</span>
+          <h2>나의 데일리 스킨케어 루틴 &amp; 컨디션 로그</h2>
+          <p>체크한 루틴과 피부 컨디션 메모는 브라우저(localStorage)에 자동 저장되어 매일 기록할 수 있습니다.</p>
+        </div>
+
+        <div class="tracker-layout">
+          <!-- 좌측: 시간대별 체크리스트 -->
+          <div class="tracker-panel">
+            <div class="panel-header">
+              <h3>시간대별 루틴 체크리스트</h3>
+              <button type="button" id="reset-routine-btn" class="btn-text">오늘 체크 초기화</button>
+            </div>
+            <div id="routine-list" class="routine-groups"></div>
+          </div>
+
+          <!-- 우측: 딥 다크 피부 컨디션 기록장 -->
+          <div class="tracker-panel dark-panel">
+            <div class="panel-header">
+              <h3>오늘의 피부 컨디션 기록</h3>
+              <span class="save-badge" id="save-status">자동 저장됨</span>
+            </div>
+
+            <form id="memo-form" class="memo-form">
+              <label for="condition-select">오늘 피부 상태</label>
+              <select id="condition-select">
+                <option value="균형 잡힘 · 컨디션 좋음">균형 잡힘 · 컨디션 좋음</option>
+                <option value="T존 유분 과다 · 번들거림">T존 유분 과다 · 번들거림</option>
+                <option value="세안 후 속당김 · 건조함">세안 후 속당김 · 건조함</option>
+                <option value="면도 자극 · 붉은기/트러블">면도 자극 · 붉은기/트러블</option>
+              </select>
+
+              <label for="memo-input">관리 메모 (사용 제품, 수면, 수분 섭취 등)</label>
+              <textarea id="memo-input" rows="4" placeholder="예: 오후 5시 운동 후 약산성 폼클렌징 + 진정 토너 + 보습 크림 완료. 취침 전 기름종이 사용."></textarea>
+
+              <button type="submit" class="btn btn-light full-width">기록 저장하기</button>
+            </form>
+
+            <div class="log-history">
+              <h4>최근 기록 로그</h4>
+              <ul id="log-list" class="log-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>DERMA LAB 2030</strong> — Web Portfolio &amp; Personal Skincare System</p>
+      <p class="footer-note">본 가이드는 일반적인 화장품 성분 및 피부 관리 원칙을 바탕으로 제작되었으며, 의학적 진단을 대체하지 않습니다.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
