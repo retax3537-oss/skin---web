@@ -1,36 +1,34 @@
 <!DOCTYPE html>
-<html lang="ko"> 
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DERMA LAB 2030 | 2030 스킨케어 루틴 & 피부 타입 가이드</title>
-  <meta name="description" content="2030 남성을 위한 직관적인 피부 타입 진단, 맞춤형 스킨케어 큐레이션, 데일리 루틴 트래커 웹 애플리케이션" />
-  
-  <!-- GitHub Pages 배포용 Open Graph -->
+  <title>DERMA LAB 2030 | 2030 스킨케어 루틴 & 자가진단</title>
+  <meta name="description" content="2030 남성을 위한 스킨케어 자가진단, 피부 타입 분석, 올리브영·다이소 인기 제품 및 핵심 성분 가이드" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DERMA LAB 2030 — 스마트 스킨케어 & 루틴 트래커" />
-  <meta property="og:description" content="지성·건성·수부지·복합성 피부 분석부터 맞춤 제품 큐레이션, 매일 체크하는 스킨케어 루틴까지." />
-  <meta property="og:image" content="./og-preview.png" />
+  <meta property="og:title" content="DERMA LAB 2030 — 스마트 스킨케어 & 자가진단" />
+  <meta property="og:description" content="현재 나의 피부관리 점수 진단부터 피부 타입별 큐레이션, 핵심 성분 가이드, 데일리 루틴 트래커까지." />
+  <meta property="og:url" content="https://retax3537-oss.github.io/skin---web/" />
 
-  <!-- Pretendard 폰트 -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 상단 네비게이션 -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#" class="logo">DERMA LAB <span class="badge">2030</span></a>
       <nav class="main-nav" aria-label="주요 메뉴">
-        <a href="#skin-types">피부 타입 분석</a>
-        <a href="#habits">핵심 관리 습관</a>
+        <a href="#self-check">관리 자가진단</a>
+        <a href="#skin-types">피부 타입</a>
+        <a href="#hot-picks">올리브영·다이소</a>
+        <a href="#ingredients">성분 가이드</a>
         <a href="#routine-tracker">데일리 루틴</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 히어로 섹션 (모던 화이트 + 딥 다크 포인트) -->
+    <!-- 히어로 섹션 -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -38,15 +36,14 @@
           <h1>복잡한 단계는 빼고,<br />내 피부에 딱 맞는 기준만 남겼습니다.</h1>
           <p class="hero-desc">
             20~30대 남성의 피지 분비량과 면도 자극, 생활 패턴을 기준으로 설계한 실전 스킨케어 가이드입니다.
-            피부 타입을 선택해 맞춤 제품과 오늘의 루틴을 바로 시작하세요.
+            현재 나의 관리 수준을 먼저 진단하고, 검증된 제품과 성분으로 루틴을 완성하세요.
           </p>
           <div class="hero-actions">
-            <a href="#skin-types" class="btn btn-dark">피부 타입 선택하기</a>
+            <a href="#self-check" class="btn btn-dark">피부관리 자가진단 시작</a>
             <a href="#routine-tracker" class="btn btn-outline">오늘 루틴 체크하기</a>
           </div>
         </div>
 
-        <!-- 딥 다크 요약 대시보드 카드 -->
         <aside class="hero-card" aria-label="오늘의 루틴 현황 요약">
           <div class="card-top">
             <span class="status-dot"></span>
@@ -69,16 +66,123 @@
       </div>
     </section>
 
-    <!-- 섹션 1: 피부 타입 상세 분석 & 맞춤 화장품 큐레이션 -->
+    <!-- 섹션 1: 피부관리 자가진단 설문 (신규) -->
+    <section id="self-check" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">01 / SKINCARE SELF-DIAGNOSIS</span>
+          <h2>현재 나의 피부관리 수준 자가진단</h2>
+          <p>평소 세안과 기초 케어 습관 4가지를 선택하면 현재 관리 점수와 보완 포인트를 분석해 드립니다.</p>
+        </div>
+
+        <div class="diagnosis-layout">
+          <form id="diagnosis-form" class="diagnosis-form">
+            <!-- Q1 -->
+            <div class="question-block">
+              <h3>Q1. 하루에 폼클렌징을 몇 번 사용하시나요?</h3>
+              <div class="option-grid">
+                <label class="radio-card">
+                  <input type="radio" name="cleanserFreq" value="0" />
+                  <span>사용 안 함 (물세안만 함)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="cleanserFreq" value="15" />
+                  <span>하루 1회 (주로 저녁만 사용)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="cleanserFreq" value="25" checked />
+                  <span>하루 2회 (아침·저녁 사용)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="cleanserFreq" value="10" />
+                  <span>하루 3회 이상 (수시로 세안)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-block">
+              <h3>Q2. 주로 어떤 종류의 폼클렌징을 쓰시나요?</h3>
+              <div class="option-grid">
+                <label class="radio-card">
+                  <input type="radio" name="cleanserType" value="25" checked />
+                  <span>약산성 젤·폼 클렌저 (저자극 수분 유지)</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="cleanserType" value="15" />
+                  <span>일반 뽀득뽀득한 알칼리성 폼클렌징</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="cleanserType" value="10" />
+                  <span>알갱이 스크럽·강한 피지 제거용 제품</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="cleanserType" value="5" />
+                  <span>비누·바디워시 겸용 또는 잘 모름</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-block">
+              <h3>Q3. 세수 후 사용하는 기초 화장품을 모두 선택하세요.</h3>
+              <div class="option-grid">
+                <label class="check-card">
+                  <input type="checkbox" name="afterProducts" value="toner" checked />
+                  <span>토너 / 스킨</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" name="afterProducts" value="serum" />
+                  <span>에센스 / 세럼 / 앰플</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" name="afterProducts" value="cream" checked />
+                  <span>로션 / 수분크림</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" name="afterProducts" value="allinone" />
+                  <span>올인원 제품 1개만 사용</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-block">
+              <h3>Q4. 평소에 외출할 때 선크림을 바르고 다니시나요?</h3>
+              <div class="option-grid">
+                <label class="radio-card">
+                  <input type="radio" name="sunscreen" value="25" />
+                  <span>사계절 내내 외출 시 매일 바른다</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="sunscreen" value="15" checked />
+                  <span>햇빛 강한 날이나 야외 활동할 때만 바른다</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="sunscreen" value="0" />
+                  <span>거의 바르지 않는다</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-dark full-width">내 피부관리 점수 진단하기</button>
+          </form>
+
+          <!-- 진단 결과 출력 패널 -->
+          <div id="diagnosis-result" class="diagnosis-result dark-panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 피부 타입 상세 분석 & 맞춤 화장품 -->
     <section id="skin-types" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">01 / SKIN TYPE &amp; CURATION</span>
-          <h2>피부 타입별 정밀 분석 &amp; 최신 제품 큐레이션</h2>
-          <p>아래 탭에서 본인의 피부 상태와 가장 가까운 타입을 선택하면 상세 특징과 검증된 제품군을 확인할 수 있습니다.</p>
+          <span class="section-tag">02 / SKIN TYPE &amp; CURATION</span>
+          <h2>피부 타입별 정밀 분석 &amp; 맞춤 루틴 라인업</h2>
+          <p>본인의 피부 상태와 가장 가까운 타입을 선택해 특징과 단계별 추천 제품을 확인하세요.</p>
         </div>
 
-        <!-- 인터랙티브 피부 타입 탭 -->
         <div class="type-tabs" role="tablist" aria-label="피부 타입 선택">
           <button class="tab-btn" role="tab" aria-selected="false" data-type="oily">지성 (Oily)</button>
           <button class="tab-btn" role="tab" aria-selected="false" data-type="dry">건성 (Dry)</button>
@@ -86,35 +190,65 @@
           <button class="tab-btn" role="tab" aria-selected="false" data-type="combination">복합성 (Combination)</button>
         </div>
 
-        <!-- 선택된 피부 타입 상세 & 제품 추천 렌더링 영역 -->
         <div id="skin-detail-container" class="skin-detail-box" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- 섹션 2: 피부관리에 도움이 되는 핵심 행동 가이드 -->
+    <!-- 섹션 3: 올리브영 & 다이소 인기 제품 큐레이션 (신규) -->
+    <section id="hot-picks" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">03 / OLIVE YOUNG &amp; DAISO PICKS</span>
+          <h2>올리브영 · 다이소 화제의 스킨케어 아이템</h2>
+          <p>접근성이 좋고 실제 후기로 검증된 올리브영 스테디셀러와 다이소 가성비 인기 제품들의 핵심 기능을 정리했습니다.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="브랜드 채널 필터">
+          <button type="button" class="filter-btn active" data-store="all">전체 보기</button>
+          <button type="button" class="filter-btn" data-store="oliveyoung">올리브영 인기템</button>
+          <button type="button" class="filter-btn" data-store="daiso">다이소 뷰티 인기템</button>
+        </div>
+
+        <div id="store-picks-grid" class="store-grid"></div>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 화장품 핵심 성분 가이드 (신규) -->
+    <section id="ingredients" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">04 / INGREDIENT DICTIONARY</span>
+          <h2>알아두면 실패 없는 화장품 핵심 성분 가이드</h2>
+          <p>제품 뒷면의 전성분과 메인 성분을 볼 때 BHA, 판테놀, 시카, 레티놀이 내 피부에 어떤 역할을 하는지 확인하세요.</p>
+        </div>
+
+        <div id="ingredients-grid" class="ingredients-grid"></div>
+      </div>
+    </section>
+
+    <!-- 섹션 5: 피부관리에 도움이 되는 핵심 행동 -->
     <section id="habits" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">02 / DAILY HABITS</span>
+          <span class="section-tag">05 / DAILY HABITS</span>
           <h2>화장품보다 중요한 피부 관리 핵심 행동 6가지</h2>
-          <p>아무리 좋은 제품을 발라도 기본 습관이 무너지면 트러블과 유분 과다를 막을 수 없습니다.</p>
+          <p>좋은 성분을 바르는 것만큼 기본 생활 습관을 지키는 것이 피부 컨디션을 결정합니다.</p>
         </div>
 
         <div class="habits-grid" id="habits-grid"></div>
       </div>
     </section>
 
-    <!-- 섹션 3: 실제 활용 가능한 데일리 스킨케어 루틴 & 피부 메모 트래커 -->
+    <!-- 섹션 6: 데일리 루틴 & 컨디션 트래커 -->
     <section id="routine-tracker" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">03 / INTERACTIVE TRACKER</span>
+          <span class="section-tag">06 / INTERACTIVE TRACKER</span>
           <h2>나의 데일리 스킨케어 루틴 &amp; 컨디션 로그</h2>
-          <p>체크한 루틴과 피부 컨디션 메모는 브라우저(localStorage)에 자동 저장되어 매일 기록할 수 있습니다.</p>
+          <p>체크한 루틴과 피부 컨디션 메모는 브라우저(localStorage)에 자동 저장됩니다.</p>
         </div>
 
         <div class="tracker-layout">
-          <!-- 좌측: 시간대별 체크리스트 -->
           <div class="tracker-panel">
             <div class="panel-header">
               <h3>시간대별 루틴 체크리스트</h3>
@@ -123,7 +257,6 @@
             <div id="routine-list" class="routine-groups"></div>
           </div>
 
-          <!-- 우측: 딥 다크 피부 컨디션 기록장 -->
           <div class="tracker-panel dark-panel">
             <div class="panel-header">
               <h3>오늘의 피부 컨디션 기록</h3>
