@@ -1,4 +1,4 @@
-// 1. 피부 타입별 상세 데이터
+// 1. 피부 타입별 상세 데이터 
 const SKIN_DATA = {
   oily: {
     name: "지성 (Oily)",
