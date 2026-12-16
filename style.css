@@ -955,7 +955,7 @@ body {
   flex-direction: column;
   gap: 6px;
 }
-
+ 
 /* 반응형 */
 @media (max-width: 900px) {
   .hero-grid,
